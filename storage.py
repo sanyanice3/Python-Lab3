@@ -1,4 +1,4 @@
-"""Сохранение и загрузка каталога в JSON."""
+"""Сохранение и загрузка каталога в JSON"""
 import json
 
 from .exceptions import (CatalogError, CorruptedFileError,
@@ -9,7 +9,7 @@ FORMAT_VERSION = 1  # версия структуры файла, а не сод
 
 
 def save_to_json(catalog, path):
-    """Сохранить каталог в JSON-файл."""
+    """Сохранить каталог в JSON-файл"""
     data = {
         "format_version": FORMAT_VERSION,
         "items": [item.to_dict() for item in catalog],
@@ -19,11 +19,10 @@ def save_to_json(catalog, path):
 
 
 def load_from_json(catalog, path):
-    """Загрузить каталог из JSON-файла в переданный каталог.
-
-    Сначала читаем и проверяем ВСЁ во временные переменные.
-    Только в самом конце вызываем catalog.replace_all(...).
-    Поэтому при любой ошибке существующий каталог остаётся как был.
+    """Загрузить каталог из JSON-файла в переданный каталог
+    Сначала читаем и проверяем ВСЁ во временные переменные
+    Только в самом конце вызываем catalog.replace_all
+    Поэтому при любой ошибке существующий каталог остаётся как был
     """
     # 1. Читаем файл и разбираем JSON
     try:

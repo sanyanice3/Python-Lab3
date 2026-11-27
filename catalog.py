@@ -1,21 +1,21 @@
-"""Каталог объектов медиатеки."""
+"""Каталог объектов медиатеки"""
 from .exceptions import DuplicateIdError, ItemNotFoundError, InvalidItemError
 from .models import MediaItem
 
 
 class Catalog:
-    """Каталог элементов медиатеки.
+    """Каталог элементов медиатеки
 
     Хранение: словарь {item_id: MediaItem}.
     Порядок итерации: в порядке добавления (dict в Python 3.7+ хранит
-    порядок вставки). Это документированный и детерминированный порядок.
+    порядок вставки) Это документированный и детерминированный порядок
     """
 
     def __init__(self):
         self._items = {}
 
     def add(self, item):
-        """Добавить элемент. Дубликат ID запрещён."""
+        """Добавить элемент Дубликат ID запрещён"""
         if not isinstance(item, MediaItem):
             raise InvalidItemError("в каталог можно добавлять только MediaItem")
         if item.item_id in self._items:
@@ -23,34 +23,34 @@ class Catalog:
         self._items[item.item_id] = item
 
     def get(self, item_id):
-        """Найти элемент по ID (через словарь)."""
+        """Найти элемент по ID (через словарь)"""
         if item_id not in self._items:
             raise ItemNotFoundError(f"ID {item_id!r} не найден")
         return self._items[item_id]
 
     def remove(self, item_id):
-        """Удалить элемент по ID. Если его нет - ItemNotFoundError."""
+        """Удалить элемент по ID Если его нет - ItemNotFoundError."""
         if item_id not in self._items:
             raise ItemNotFoundError(f"ID {item_id!r} не найден")
         return self._items.pop(item_id)
 
     def find_by_category(self, category):
-        """Все элементы категории. Возвращает НОВЫЙ список."""
+        """Все элементы категории Возвращает НОВЫЙ список"""
         return [item for item in self._items.values()
                 if item.category == category]
 
     def find_by_name(self, query):
         """Поиск по подстроке в названии без учёта регистра.
-        Возвращает НОВЫЙ список."""
+        Возвращает НОВЫЙ список"""
         query = query.casefold()
         return [item for item in self._items.values()
                 if query in item.title.casefold()]
 
     def replace_all(self, items):
-        """Заменить всё содержимое каталога списком items.
+        """Заменить всё содержимое каталога списком items
 
         Сначала собираем новый словарь, и только если всё хорошо -
-        подменяем старый. Так при ошибке каталог не меняется.
+        подменяем старый. Так при ошибке каталог не меняется
         """
         new_items = {}
         for item in items:

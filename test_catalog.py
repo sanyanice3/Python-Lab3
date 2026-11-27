@@ -1,4 +1,4 @@
-"""Тесты каталога медиатеки. Запуск: python -m unittest -v"""
+"""Тесты каталога медиатеки Запуск: python -m unittest -v"""
 import json
 import os
 import tempfile

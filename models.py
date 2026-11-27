@@ -1,4 +1,4 @@
-"""Сущность предметной области: элемент медиатеки."""
+"""Сущность предметной области: элемент медиатеки"""
 from dataclasses import dataclass, asdict
 from datetime import date
 
@@ -11,10 +11,10 @@ MIN_YEAR = 1850
 
 @dataclass(frozen=True)
 class MediaItem:
-    """Элемент медиатеки.
+    """Элемент медиатеки
 
     frozen=True: после создания объект менять нельзя,
-    поэтому инварианты, проверенные при создании, не сломаются потом.
+    поэтому инварианты, проверенные при создании, не сломаются потом
     """
     item_id: str
     title: str
@@ -54,7 +54,7 @@ class MediaItem:
 
     @classmethod
     def from_dict(cls, data):
-        """Создать объект из словаря (после чтения JSON). Проверяет данные."""
+        """Создать объект из словаря (после чтения JSON) Проверяет данные"""
         if not isinstance(data, dict):
             raise InvalidItemError("элемент должен быть объектом (словарём)")
         fields = ["item_id", "title", "category", "year",
